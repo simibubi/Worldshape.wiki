@@ -56,8 +56,10 @@ The `placement` section:
         "minY": integer,           // optional, defaults to 0
         "maxY": integer,           // optional, defaults to 256
         "offset": integer,         // optional, defaults to 0
-        "terraform": integer,      // optional, disabled if missing
         "fluidSurface": bool,      // optional, defaults to false
+
+                                   // relevant if type is surface or nether or underground
+        "terraform": integer,      // optional, disabled if missing
 
                                    // relevant if type is cave or nether
         "ceiling": bool,           // optional, defaults to false
@@ -68,6 +70,30 @@ The `placement` section:
         "surfaceMargin": integer,  // optional, defaults to 0
     }
 ```
+* **`type`** chooses a way to determine the vertical location.
+  * **`surface`** will place structures on the highest point of generated blocks in the chunk.
+
+  * **`nether`** will spawn structures in below-surface spaces formed by the noise generator. (mountain overhangs, the nether)
+
+  * **`underground`** will spawn structures at a randomly selected y value between the surface and `minY`.
+
+  * **`cave`** will spawn structures in caves formed by [carvers](https://minecraft.fandom.com/wiki/Cave#Carvers). (caves, ravines, etc.)  
+Note that on the technical level, using the cave type makes the structure a "feature", which means large jigsaw clusters may generate inconsistently and the `/locate` command cannot be used to find these structures.
+* **`minY & maxY`** will narrow the placement scope between two y values. If the placement type cannot provide a suitable height for a location, the structure will not spawn there.
+* **`offset`** nudges the template above or below the y value found by the placement type. Helps to align your structure with the respective surfaces you are generating them on.
+* **`fluidSurface`** set to true allows structure placement on water or lava only. Otherwise structures will avoid fluid surfaces. This setting also affects cave and nether placement.
+* **`terraform`** set to a value will inform the terrain noise generator to form a base around your structure, and to elegantly carve out any intersecting landmass. The value denotes the height relative to the structure, which the landmass should target. Set to "0" merges only the lowest layer of your schematic into the ground. "-1" neatly places the schematic on top of the surface. Positive values submerge it further.  
+Note that `terraform` generally only works well on structures spawned above a dimensions' "sea level".
+
+The following settings are relevant only for `cave` or `nether` type placement:
+* **`ceiling`** will cause it to find the y value of the first empty space beneath a ceiling, instead of the first above a surface.
+* **`pickHighest`** will cause it to search for suitable spaces from top-to-bottom, instead of the reverse
+* **`minSpace`** denotes the minimum height of a cave to qualify as "enough room" to spawn the structure
+
+The following setting is relevant only for `underground` type placement:
+* **`surfaceMargin`** changes boundary of randomly chosen y values depending on the surface.  
+If the surface at a sampled spawn is at y=70, the resulting y value is chosen between `minY` and `min( maxY, 70 - surfaceMargin )`  
+Note that surface margin can be negative, to spawn structures a at random distance above the surface.
 
 <br><br>
 
