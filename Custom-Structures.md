@@ -34,6 +34,7 @@ The `template` section:
     "template": {
         "type": string,           // required, allows "single" and "pool"
         "id": string,             // required
+        "maxDepth": integer,      // optional, defaults to 10
         
                                   // relevant if type is single
         "followTerrain": bool     // optional, defaults to false
@@ -46,6 +47,8 @@ The `template` section:
 
   * **`pool`** will spawn from a template pool .json file at `worldshape/data/<namespace>/worldgen/template_pool/<path>.nbt`, or from pools with matching resource location in any other datapacks currently loaded. These pools are the same as the ones [Jigsaw Blocks](https://minecraft.fandom.com/wiki/Jigsaw_Block) use to spawn structure clusters.  
 `id: "my_pack:random_house"` would refer to the file `worldshape/data/my_pack/worldgen/template_pool/random_house.json`
+
+* **`maxDepth`** becomes relevant if the spawned structure contains jigsaw blocks. The resulting graph depth is limited by this value. Increase with caution
 * **`followTerrain`** causes a template to 'collapse' onto the terrain, like for instance a path would. Only relevant for **single** templates, as a template pool gives you this option within its own .json structure.
 <br>
 
