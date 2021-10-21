@@ -1,7 +1,7 @@
 Worldshape can generate your new ruins, dungeons, villages or other points of interest in any worlds you create.  
 <br>
 
-In order to register a structure, create a `<structure name>.json` file in the `worldshape/structure_spawners` folder.  
+In order to register a structure, create a `<structure name>.json` file in your datapacks' `structure_spawners/` folder.  
 The content of this file is as follows:
 
 ```java
