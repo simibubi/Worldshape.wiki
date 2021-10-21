@@ -4,7 +4,11 @@ Worldshape operates on modpack-level, this means that the `worldshape` directory
 <br>
 Inside the worldshape folder can be the following:  
 
-* The `data` folder, containing namespaced datapacks. This is where your structures, template pools, and other vanilla-type worldgen elements are placed. most changes here can be reloaded in game simply by re-joining.
+* The `data` folder, containing namespaced datapacks. (\<datapack name\> is a placeholder for any datapack in this folder)
 
-  * The `data/<datapack_name>/structure_spawners` folder, containing structure placement configurations. Changes in this folder will require re-launching your game.  
+  * `data/<datapack name>/structure_spawners/` contains structure placement configurations. Changes in this folder will require re-launching your game.  
 See [[Custom Structures]] for more information.
+
+  * `data/<datapack name>/structures/` contains .nbt files of schematics. These are placed in the world by structure spawners or template pools.
+
+  * `data/<datapack name>/worldgen/template_pool/` contains .json files which define a set of schematics with different weights. Important for mc's jigsaw blocks
